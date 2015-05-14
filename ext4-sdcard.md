@@ -42,7 +42,7 @@ Your SD Card does now contain a valid ext4 filesystem. The next step will be to 
 * Turn of your phone and insert the new SD Card
 * Connect to your phone via `adb` and verify that the card was mounted:
 ```
-1|root@c6603:/ # grep sdcard1 /proc/mounts                                     
+root@c6603:/ # grep sdcard1 /proc/mounts                                     
 /dev/block/vold/179:33 /mnt/media_rw/sdcard1 ext4 rw,dirsync,seclabel,nosuid,nodev,noexec,noatime,data=ordered 0 0
 /dev/fuse /storage/sdcard1 fuse rw,nosuid,nodev,noexec,relatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
 ``` 

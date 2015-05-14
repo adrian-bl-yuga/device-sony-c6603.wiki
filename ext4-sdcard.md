@@ -48,12 +48,12 @@ Your SD Card does now contain a valid ext4 filesystem. The next step will be to 
 ``` 
 * Correct the permissions of the filesystem by running these commands via adb on your phone:
 ```
-restorecon -r /mnt/media_rw/sdcard1
-chmod 0770 /mnt/media_rw/sdcard1
-chown 1023:1023 /mnt/media_rw/sdcard1
+root@c6603:/ # restorecon -r /mnt/media_rw/sdcard1
+root@c6603:/ # chmod 0770 /mnt/media_rw/sdcard1
+root@c6603:/ # chown 1023:1023 /mnt/media_rw/sdcard1
 ```
 * Verify that the filesystem is now accessible (you should see a lost+found folder)
 ```
-root@c6603:/storage/sdcard1 # ls -l /storage/sdcard1/
+root@c6603:/ # ls -l /storage/sdcard1/
 drwxrwx--- root     sdcard_r          2015-05-14 20:20 lost+found
 ```

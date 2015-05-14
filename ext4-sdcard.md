@@ -35,3 +35,23 @@ The partition type has now been correcred: You can now format the card using mkf
 ```
 
 Note the `-m 0` parameter: This will instruct mkfs.ext4 to *not* include any space reservation: Doing this would be a waste on the SD Card
+
+### Step 2: SE-Linux relabeling
+Your SD Card does now contain a valid ext4 filesystem. The next step will be to correct the posix and SE-Linux permissions of the freshly formatted device.
+
+1. Turn of your phone and insert the new SD Card
+2. Connect to your phone via `adb` and verify that the card was mounted:
+```
+1|root@c6603:/ # grep sdcard1 /proc/mounts                                     
+/dev/block/vold/179:33 /mnt/media_rw/sdcard1 ext4 rw,dirsync,seclabel,nosuid,nodev,noexec,noatime,data=ordered 0 0
+/dev/fuse /storage/sdcard1 fuse rw,nosuid,nodev,noexec,relatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
+``` 
+3. Correct the permissions of the filesystem by running
+```
+restorecon -r /mnt/media_rw/sdcard1 ; chmod 0770 /mnt/media_rw/sdcard1 ; chown 1023:1023 /mnt/media_rw/sdcard1
+```
+4. Verify that the filesystem is now accessible (you should see a lost+found folder)
+```
+root@c6603:/storage/sdcard1 # ls -l /storage/sdcard1/
+drwxrwx--- root     sdcard_r          2015-05-14 20:20 lost+found
+```
